@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>David Caldwell Bitu, portfólio</title>
+  <meta name="description" content="Portfólio de David Caldwell Bitu, estudante de Ciência da Computação no CEUB, em Brasília. Projetos web no ar, com código aberto no GitHub.">
+  <meta name="theme-color" content="#1d3fae">
+  <meta property="og:title" content="David Caldwell Bitu, portfólio">
+  <meta property="og:description" content="Estudante de Ciência da Computação no CEUB. Projetos web no ar e código no GitHub.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://davidbitu-creator.github.io/">
+  <meta property="og:image" content="https://davidbitu-creator.github.io/img/capa.png">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <a class="pular" href="#projetos">Pular para os projetos</a>
+
+  <!-- ========== INÍCIO ========== -->
+  <header class="inicio">
+    <div class="apresentacao">
+      <nav aria-label="Seções da página">
+        <a href="#projetos">Projetos</a>
+        <a href="#competencias">Competências</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="fala">
+        <h1>David Caldwell Bitu</h1>
+        <p class="lead">Estudo Ciência da Computação no CEUB, em Brasília, e estou no 3º semestre. Faço sites e aplicativos web e procuro estágio ou primeiro emprego em TI.</p>
+        <p class="acoes">
+          <a class="botao" href="#projetos">Ver projetos</a>
+          <a class="botao vazado" href="#contato">Falar comigo</a>
+        </p>
+      </div>
+
+      <p class="dica">
+        <button type="button" id="embaralhar">Embaralhar os azulejos</button>
+        <span>ou clique em um deles para girar</span>
+      </p>
+    </div>
+
+    <div class="moldura">
+      <div class="painel" id="painel-inicio" data-pecas="51" data-semente="2026">
+        <img class="retrato" src="img/david.webp" width="442" height="442" alt="David de perfil, com óculos e fone de ouvido, iluminado pela tela do computador">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== PROJETOS ========== -->
+    <section id="projetos" class="abertura">
+      <h2>Projetos</h2>
+      <p>Todos abrem direto no navegador, e o código de cada um está no meu GitHub.</p>
+    </section>
+
+    <article class="projeto orbital">
+      <div class="telas">
+        <img src="img/orbitalflux.webp" width="1440" height="900" alt="Tela inicial do OrbitalFlux com Saturno em 3D, dados do planeta e a lista dos oito planetas">
+        <img class="celular" src="img/orbitalflux-celular.webp" width="390" height="844" loading="lazy" alt="A mesma tela no celular, com a Terra em destaque">
+      </div>
+      <div class="texto">
+        <h3>OrbitalFlux</h3>
+        <p>Explorador do Sistema Solar com os oito planetas em 3D. Tem busca, filtros por tipo, galeria, comparação entre dois planetas e coleção de favoritos.</p>
+        <p>Foi meu projeto final de Desenvolvimento de Interfaces. Funciona por teclado, tem tema claro e escuro e troca o 3D por imagens quando o computador não tem suporte.</p>
+        <p class="feito">Feito com HTML5, CSS, JavaScript e Three.js</p>
+        <p class="links">
+          <a href="https://davidbitu-creator.github.io/OrbitalFlux/">Abrir o OrbitalFlux</a>
+          <a href="https://github.com/davidbitu-creator/OrbitalFlux">Ver o código</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="projeto reino">
+      <div class="telas">
+        <img src="img/reino-nucleo.webp" width="1440" height="840" loading="lazy" alt="Mar da Alma: um núcleo azul animado no centro da tela, com nível e experiência do personagem">
+      </div>
+      <div class="texto">
+        <h3>Reino dos Sonhos</h3>
+        <p>Plataforma para uma campanha de RPG: fichas de personagem com retrato, núcleo animado em Canvas, tabela de criaturas e simulador de encontros.</p>
+        <p>Cada jogador entra com a própria conta, e as permissões são garantidas no banco de dados. As regras de cálculo têm testes automatizados, e cada envio para o GitHub testa e publica o site.</p>
+        <p class="feito">Feito com TypeScript, CSS, Supabase e GitHub Actions</p>
+        <p class="links">
+          <a href="https://davidbitu-creator.github.io/Reino-dos-sonhos/">Abrir o Reino dos Sonhos</a>
+          <a href="https://github.com/davidbitu-creator/Reino-dos-sonhos">Ver o código</a>
+        </p>
+      </div>
+    </article>
+
+    <div class="mesa">
+      <article class="projeto spell">
+        <div class="texto">
+          <h3>Spellbound</h3>
+          <p>Controle de espaços de magia para D&amp;D 5e. Calcula os espaços pela classe e pelo nível, inclusive em multiclasse, e salva tudo no navegador, com backup em JSON.</p>
+          <p class="feito">Feito com HTML5, CSS e JavaScript</p>
+          <p class="links">
+            <a href="https://davidbitu-creator.github.io/Spellbound/">Abrir o Spellbound</a>
+            <a href="https://github.com/davidbitu-creator/Spellbound">Ver o código</a>
+          </p>
+        </div>
+        <div class="telas"><img src="img/spellbound.webp" width="1200" height="723" loading="lazy" alt="Spellbound com seis personagens de exemplo e os espaços de magia de cada um"></div>
+      </article>
+
+      <article class="projeto mae">
+        <div class="texto">
+          <h3>A Mãe do Fim</h3>
+          <p>Ficha de combate para o mestre conduzir uma chefe em três fases: vida, rodadas, recursos, rolagem de dados, histórico e desfazer.</p>
+          <p class="feito">Feito com HTML5, CSS e JavaScript em um único arquivo</p>
+          <p class="links">
+            <a href="https://davidbitu-creator.github.io/m-e-do-fim-RPG/">Abrir a ficha</a>
+            <a href="https://github.com/davidbitu-creator/m-e-do-fim-RPG">Ver o código</a>
+          </p>
+        </div>
+        <div class="telas"><img src="img/mae-do-fim.webp" width="1200" height="820" loading="lazy" alt="Ficha de combate com a ilustração das fases da criatura, barra de vida e atributos"></div>
+      </article>
+    </div>
+
+    <article class="projeto lumiem">
+      <div class="telas">
+        <img src="img/al-lumiem.webp" width="1200" height="750" loading="lazy" alt="Página de Al'Lumiem Thistle, com o nome do personagem à esquerda e a ilustração à direita">
+      </div>
+      <div class="texto">
+        <h3>Al'Lumiem Thistle</h3>
+        <p>Página que conta a história de um personagem conforme a pessoa rola: linha do tempo, mapa que se desenha sozinho e ficha de magias. As animações se desligam para quem prefere menos movimento.</p>
+        <p class="feito">Feito com HTML5, CSS e JavaScript</p>
+        <p class="links">
+          <a href="https://davidbitu-creator.github.io/Al-Lumiem/">Abrir a página</a>
+          <a href="https://github.com/davidbitu-creator/Al-Lumiem">Ver o código</a>
+        </p>
+      </div>
+    </article>
+
+    <!-- ========== COMPETÊNCIAS ========== -->
+    <section id="competencias" class="competencias">
+      <div class="cabeca">
+        <h2>Competências</h2>
+        <p>O que eu já uso e onde dá para conferir.</p>
+      </div>
+      <dl>
+        <div><dt>HTML5 e CSS</dt><dd>Páginas semânticas e responsivas, como <a href="https://davidbitu-creator.github.io/Al-Lumiem/">Al'Lumiem</a> e o <a href="https://davidbitu-creator.github.io/OrbitalFlux/">OrbitalFlux</a>, que também tem temas claro e escuro.</dd></div>
+        <div><dt>JavaScript</dt><dd>Sem framework: busca, filtros e validação de formulários no <a href="https://davidbitu-creator.github.io/OrbitalFlux/">OrbitalFlux</a>, regras de cálculo e dados salvos no <a href="https://davidbitu-creator.github.io/Spellbound/">Spellbound</a>.</dd></div>
+        <div><dt>JSON</dt><dd>Exportação e importação de campanhas, com conferência do arquivo antes de carregar, no <a href="https://davidbitu-creator.github.io/Spellbound/">Spellbound</a>.</dd></div>
+        <div><dt>Sites e aplicativos web</dt><dd>Do site estático ao aplicativo com contas e banco de dados, como o <a href="https://davidbitu-creator.github.io/Reino-dos-sonhos/">Reino dos Sonhos</a>.</dd></div>
+        <div><dt>Desenvolvimento de software</dt><dd>Código separado em módulos e regras cobertas por testes, no <a href="https://github.com/davidbitu-creator/Reino-dos-sonhos">repositório do Reino dos Sonhos</a>.</dd></div>
+        <div><dt>Web design</dt><dd>Estudos de <a href="https://davidbitu-creator.github.io/22608529_David_Caldwell_Bitu/">UX, heurísticas de Nielsen, WCAG e contraste de cores</a>, aplicados nos projetos acima.</dd></div>
+        <div><dt>Git e GitHub</dt><dd>Todos os projetos estão em <a href="https://github.com/davidbitu-creator?tab=repositories">repositórios públicos</a> e publicados com GitHub Pages.</dd></div>
+        <div><dt>Inglês</dt><dd>Fluente. Estudei na Casa Thomas Jefferson dos 5 aos 17 anos.</dd></div>
+      </dl>
+    </section>
+
+    <!-- ========== SOBRE ========== -->
+    <section id="sobre" class="sobre">
+      <div class="cabeca">
+        <h2>Sobre mim</h2>
+      </div>
+      <div class="relato">
+        <p>Gosto de computador desde pequeno, e foi essa curiosidade que me levou para a Ciência da Computação. Aprendo rápido, me comunico bem e gosto de trabalhar em equipe.</p>
+        <p>Vários dos meus projetos são ferramentas para RPG de mesa. O hobby me dá problemas concretos para resolver com código: controlar magias, conduzir um combate, calcular a dificuldade de um encontro.</p>
+        <p>Além do desenvolvimento web, tenho interesse em ciência de dados, inteligência artificial e infraestrutura. Fora do computador, gosto de esporte, academia e tempo com a família.</p>
+      </div>
+      <div class="formacao">
+        <h3>Formação</h3>
+        <p><strong>Bacharelado em Ciência da Computação</strong><br>CEUB, Brasília. 3º semestre, em andamento.</p>
+        <h3>O que procuro</h3>
+        <p>Estágio ou primeiro emprego em TI: presencial ou híbrido em Brasília, ou remoto.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== CONTATO ========== -->
+  <footer id="contato" class="contato">
+    <div class="painel faixa" data-pecas="24" data-semente="61" aria-hidden="true"></div>
+    <div class="convite">
+      <h2>Vamos conversar?</h2>
+      <p><a class="email" href="mailto:davidbitu06@gmail.com">davidbitu06@gmail.com</a></p>
+      <p class="acoes">
+        <button type="button" class="botao" id="copiar-email" data-email="davidbitu06@gmail.com" aria-live="polite">Copiar e-mail</button>
+        <a class="botao vazado" href="https://www.linkedin.com/in/davidbitu/">LinkedIn</a>
+        <a class="botao vazado" href="https://github.com/davidbitu-creator">GitHub</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/azulejos.js"></script>
+</body>
+</html>
