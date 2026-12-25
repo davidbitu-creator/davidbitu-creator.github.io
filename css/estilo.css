@@ -1,0 +1,151 @@
+/* =========================================================
+   Portfólio de David Caldwell Bitu
+   1. Base   2. Início e azulejos   3. Projetos
+   4. Competências e sobre   5. Contato   6. Telas menores
+   ========================================================= */
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('../fonts/archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+/* ---------- 1. Base ---------- */
+:root {
+  color-scheme: light;
+  --azul: #1d3fae;
+  --tinta: #101a33;
+  --branco: #ffffff;
+  --claro: #cfe0f5;
+  --ipe: #ffc21a;
+  --margem: max(5vw, 20px);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--branco); color: var(--tinta); font: 17px/1.6 'Archivo', 'Segoe UI', Arial, sans-serif; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+h1, h2, h3 { margin: 0; font-stretch: 118%; font-weight: 750; line-height: 1.05; letter-spacing: -0.015em; text-wrap: balance; }
+h2 { font-size: clamp(34px, 3.3vw, 48px); }
+p { margin: 0 0 1em; text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--ipe); outline-offset: 3px; }
+
+.pular { position: absolute; left: 12px; top: -80px; z-index: 5; padding: 12px 18px; background: var(--ipe); color: var(--tinta); }
+.pular:focus { top: 12px; }
+
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+.botao { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border: 2px solid var(--azul); background: var(--azul); color: var(--branco); font: inherit; font-weight: 650; text-decoration: none; cursor: pointer; }
+.botao:hover { background: var(--tinta); border-color: var(--tinta); }
+.botao.vazado { background: transparent; color: var(--azul); }
+.botao.vazado:hover { background: var(--claro); border-color: var(--azul); }
+
+/* ---------- 2. Início e azulejos ---------- */
+.inicio { display: grid; grid-template-columns: 1fr 1fr; min-height: min(100svh, 860px); }
+.apresentacao { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: 28px var(--margem) 28px; }
+.apresentacao nav { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-left: -4px; }
+.apresentacao nav a { padding: 10px 4px; font-weight: 600; text-decoration: none; }
+.apresentacao nav a:hover { text-decoration: underline; text-decoration-color: var(--ipe); }
+h1 { font-size: clamp(44px, 5.6vw, 88px); font-stretch: 125%; font-weight: 800; line-height: 0.98; letter-spacing: -0.025em; color: var(--azul); }
+.lead { max-width: 34em; margin: 28px 0 32px; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.5; }
+.dica { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin: 0; font-size: 15px; }
+.dica button { padding: 10px 0; border: 0; background: none; color: var(--azul); font: inherit; font-weight: 650; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; cursor: pointer; }
+
+/* A moldura define a altura visível; o painel fica solto dentro dela e sobra para baixo */
+.moldura { position: relative; overflow: hidden; background: var(--azul); }
+.moldura .painel { position: absolute; inset: 0 0 auto; }
+.painel { display: grid; grid-template-columns: repeat(6, 1fr); overflow: hidden; }
+.peca { display: block; width: 100%; aspect-ratio: 1; cursor: pointer; transition: transform 0.35s cubic-bezier(0.3, 0.8, 0.3, 1); }
+.retrato { grid-column: 3 / span 3; grid-row: 2 / span 3; width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+/* ---------- 3. Projetos ---------- */
+.abertura { display: grid; grid-template-columns: auto minmax(0, 30em); align-items: end; justify-content: space-between; gap: 16px 48px; padding: clamp(64px, 8vw, 120px) var(--margem) clamp(28px, 3vw, 44px); }
+.abertura p { margin: 0; }
+
+.projeto { background: var(--fundo); color: var(--letra); }
+.projeto h3 { margin-bottom: 20px; font-size: clamp(30px, 3.4vw, 50px); }
+.projeto .feito { font-size: 15px; color: var(--apoio); }
+.links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0; }
+.links a { padding: 10px 0; font-weight: 650; text-decoration-color: var(--marca); }
+.links a:hover { color: var(--marca); }
+
+.orbital { --fundo: #07111f; --letra: #f5f3ed; --apoio: #a9b8cc; --marca: #d9b878; }
+.reino   { --fundo: #050505; --letra: #f2f2f0; --apoio: #ababa8; --marca: #8fc3dc; }
+.spell   { --fundo: #33241d; --letra: #f3e6d2; --apoio: #cdb79c; --marca: #dbb673; }
+.mae     { --fundo: #17171b; --letra: #f3eee9; --apoio: #b9b3ae; --marca: #f07a5f; }
+.lumiem  { --fundo: #0d1117; --letra: #eef3f5; --apoio: #a7b4bd; --marca: #9fdbe3; }
+
+.orbital, .reino, .lumiem { display: grid; align-items: center; gap: clamp(32px, 5vw, 80px); padding: clamp(40px, 6vw, 96px) var(--margem); }
+.orbital { grid-template-columns: 1.55fr 1fr; padding-left: 0; }
+.orbital .telas { position: relative; padding: 0 9% 5% 0; }
+.orbital .celular { position: absolute; right: 0; bottom: 0; width: 19%; border: 5px solid #24344a; border-radius: 18px; }
+
+.reino { grid-template-columns: 1fr 1.7fr; padding-block: 0; padding-right: 0; }
+.reino .telas { order: 2; align-self: stretch; }
+.reino .telas img { width: 100%; height: 100%; min-height: 440px; object-fit: cover; }
+.reino .texto { padding-block: clamp(40px, 6vw, 96px); }
+
+.mesa { display: grid; grid-template-columns: 1fr 1fr; }
+.mesa .projeto { display: flex; flex-direction: column; justify-content: space-between; gap: 36px; padding: clamp(40px, 5vw, 80px) 0 0 var(--margem); }
+.mesa .texto { max-width: 36em; padding-right: var(--margem); }
+.mesa .telas img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+
+.lumiem { grid-template-columns: 1.4fr 1fr; padding-left: 0; padding-block: 0; }
+.lumiem .texto { padding-block: clamp(40px, 5vw, 80px); }
+
+/* ---------- 4. Competências e sobre ---------- */
+.competencias, .sobre { display: grid; grid-template-columns: 1fr 2fr; gap: 32px clamp(32px, 5vw, 80px); padding: clamp(64px, 8vw, 120px) var(--margem); }
+.cabeca p { margin: 16px 0 0; }
+.competencias dl { margin: 0; border-top: 2px solid var(--azul); }
+.competencias dl div { display: grid; grid-template-columns: 1fr 1.7fr; gap: 4px 32px; padding: 18px 0; border-bottom: 1px solid #b9c6de; }
+.competencias dt { font-size: 20px; font-weight: 700; line-height: 1.3; color: var(--azul); }
+.competencias dd { margin: 0; }
+.competencias dd a { text-decoration-color: var(--azul); }
+
+.sobre { grid-template-columns: 1fr 1.25fr 0.75fr; background: var(--claro); }
+.sobre p:last-child { margin-bottom: 0; }
+.formacao h3 { margin-bottom: 8px; font-size: 20px; font-stretch: 100%; letter-spacing: 0; color: var(--azul); }
+.formacao p { margin-bottom: 28px; }
+
+/* ---------- 5. Contato ---------- */
+.contato { background: var(--azul); color: var(--branco); }
+.painel.faixa { grid-template-columns: repeat(12, 1fr); }
+.convite { padding: clamp(56px, 7vw, 104px) var(--margem); }
+.email { display: inline-block; margin: 18px 0 14px; font-size: clamp(22px, 3.4vw, 46px); font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; text-decoration-color: var(--ipe); }
+.contato .botao { background: var(--ipe); border-color: var(--ipe); color: var(--tinta); }
+.contato .botao:hover { background: var(--branco); border-color: var(--branco); }
+.contato .vazado { background: transparent; border-color: var(--branco); color: var(--branco); }
+.contato .vazado:hover { background: var(--branco); color: var(--azul); }
+
+/* ---------- 6. Telas menores ---------- */
+@media (max-width: 960px) {
+  .inicio { grid-template-columns: 1fr; min-height: 0; }
+  .moldura { order: -1; aspect-ratio: 6 / 5; }
+  .apresentacao { gap: 32px; }
+  .abertura, .orbital, .reino, .mesa, .lumiem, .competencias, .sobre { grid-template-columns: 1fr; }
+  .abertura { align-items: start; }
+  .orbital { padding-top: 0; }
+  .orbital .telas { padding: 0 0 8% 0; }
+  .orbital .celular { right: var(--margem); width: 22%; border-width: 4px; border-radius: 12px; }
+  .orbital .texto, .lumiem .texto { padding-left: var(--margem); }
+  .reino { padding-left: 0; }
+  .reino .telas { order: 0; }
+  .reino .telas img { min-height: 0; }
+  .reino .texto { padding: 0 var(--margem) 56px; }
+  .lumiem, .reino { gap: 32px; }
+  .lumiem .texto { padding-top: 0; }
+  .orbital, .lumiem { padding-right: 0; }
+  .orbital .texto, .lumiem .texto { padding-right: var(--margem); }
+}
+@media (max-width: 560px) {
+  .apresentacao nav { gap: 0 16px; font-size: 16px; }
+  .botao { padding: 0 18px; }
+  .competencias dl div { grid-template-columns: 1fr; }
+  .painel.faixa { grid-template-columns: repeat(6, 1fr); max-height: calc(100vw / 3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .peca { transition: none; }
+}
