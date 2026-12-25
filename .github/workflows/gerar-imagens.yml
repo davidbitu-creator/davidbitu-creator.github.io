@@ -1,0 +1,90 @@
+name: Gerar imagens do portfólio
+# Tarefa temporária: gera as capturas dos projetos e baixa a fonte. Pode ser apagada depois de rodar.
+on:
+  push:
+    paths: ['.github/workflows/gerar-imagens.yml']
+permissions:
+  contents: write
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install playwright pillow
+          playwright install --with-deps chromium
+      - run: |
+          cat > /tmp/gerar.py <<'FIM'
+          import asyncio, io, json, pathlib, urllib.request
+          from PIL import Image
+          from playwright.async_api import async_playwright
+          SITE = 'https://davidbitu-creator.github.io/'
+          IMG = pathlib.Path('img'); IMG.mkdir(exist_ok=True)
+
+          def baixar(url):
+              return urllib.request.urlopen(url, timeout=60).read()
+
+          def salvar(dados, nome, largura, corte=None, q=85):
+              im = Image.open(io.BytesIO(dados)).convert('RGB')
+              if corte: im = im.crop(corte)
+              if im.width > largura: im = im.resize((largura, round(im.height * largura / im.width)), Image.LANCZOS)
+              im.save(IMG / nome, 'WEBP', quality=q, method=6)
+              print(nome, im.size)
+
+          P = lambda i, nome, classe, nivel, **x: dict(id=str(i), name=nome, classKey=classe, level=nivel, **x)
+          FICHAS = {'version': 1, 'activeCampaignId': 'c', 'campaigns': [{'id': 'c', 'name': 'Campanha de exemplo', 'characters': [
+              P(1, 'Maga', 'mago', 9, spent=[[True, True], [True]]),
+              P(2, 'Clérigo', 'clerigo', 7, spent=[[True], [True, True]]),
+              P(3, 'Paladina', 'paladino', 8, spent=[[True, True, True]]),
+              P(4, 'Bruxo', 'bruxo', 11),
+              P(5, 'Bardo e feiticeiro', 'multiclasse', 8, multi=[{'classKey': 'bardo', 'level': 5}, {'classKey': 'feiticeiro', 'level': 3}], spent=[[True], [True]]),
+              P(6, 'Druida', 'druida', 5, spent=[[], [True]])]}]}
+          CAPA = '''() => { const s = criarSorteio(2026); let o = '';
+            for (let y = 0; y < 7; y++) for (let x = 0; x < 12; x++) { const p = sortearPeca(s);
+              o += `<svg x="${x * 100}" y="${y * 100}" width="100.5" height="100.5" viewBox="0 0 100 100"><g transform="rotate(${p.giro * 90} 50 50)">${DESENHOS[p.desenho]()}</g></svg>`; }
+            document.body.style.margin = 0;
+            document.body.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">${o}</svg>`; }'''
+
+          async def main():
+              async with async_playwright() as p:
+                  b = await p.chromium.launch()
+                  c = await b.new_context(viewport={'width': 1440, 'height': 900}, device_scale_factor=1.5, color_scheme='dark')
+                  # Reino dos Sonhos em modo demonstração, com personagens fictícios
+                  await c.route('**/Reino-dos-sonhos/config.js', lambda r: r.fulfill(content_type='text/javascript', body="window.RDS_CONFIG={supabaseUrl:'',supabaseAnonKey:'',supabaseModule:'',storageBucket:''};"))
+                  pg = await c.new_page()
+                  await pg.goto(SITE + 'Spellbound/')
+                  await pg.evaluate("s => localStorage.setItem('spellbound.v1', s)", json.dumps(FICHAS))
+                  await pg.reload(); await pg.wait_for_timeout(2500)
+                  salvar(await pg.screenshot(), 'spellbound.webp', 1200, (200, 0, 1960, 1060))
+                  await pg.goto(SITE + 'm-e-do-fim-RPG/'); await pg.wait_for_timeout(3000)
+                  salvar(await pg.screenshot(), 'mae-do-fim.webp', 1200, (180, 120, 1980, 1350))
+                  await pg.goto(SITE + 'Al-Lumiem/'); await pg.wait_for_timeout(3500)
+                  salvar(await pg.screenshot(), 'al-lumiem.webp', 1200)
+                  await pg.goto(SITE + 'Reino-dos-sonhos/#/mar-da-alma'); await pg.wait_for_timeout(3500)
+                  await pg.get_by_text('Iris Valen').first.click(); await pg.wait_for_timeout(5500)
+                  salvar(await pg.screenshot(), 'reino-nucleo.webp', 1440, (0, 90, 2160, 1350), 88)
+                  c2 = await b.new_context(viewport={'width': 1200, 'height': 630})
+                  pg = await c2.new_page(); await pg.set_content('<body></body>')
+                  await pg.add_script_tag(path='js/azulejos.js'); await pg.evaluate(CAPA)
+                  await pg.screenshot(path=IMG / 'capa.png')
+                  await b.close()
+          asyncio.run(main())
+          salvar(baixar(SITE + 'OrbitalFlux/capturas/02-saturno-3d.png'), 'orbitalflux.webp', 1440)
+          salvar(baixar(SITE + 'OrbitalFlux/capturas/14-celular-inicio.png'), 'orbitalflux-celular.webp', 390)
+          salvar(baixar('https://github.com/davidbitu-creator.png?size=460'), 'david.webp', 460, None, 90)
+          FIM
+          python /tmp/gerar.py
+          printf '%s' '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#1d3fae"/><ellipse cx="50" cy="50" rx="44" ry="13" fill="none" stroke="#cfe0f5" stroke-width="6" transform="rotate(-28 50 50)"/><circle cx="50" cy="50" r="25" fill="#ffffff"/><path d="M6 50A44 13 0 0 0 94 50" fill="none" stroke="#cfe0f5" stroke-width="6" transform="rotate(-28 50 50)"/></svg>' > img/favicon.svg
+          mkdir -p fonts /tmp/fonte && cd /tmp/fonte && npm pack --silent @fontsource-variable/archivo && tar xzf *.tgz
+          cp package/files/archivo-latin-standard-normal.woff2 "$GITHUB_WORKSPACE/fonts/archivo.woff2"
+          cp package/LICENSE "$GITHUB_WORKSPACE/fonts/LICENCA-archivo.txt"
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add img fonts
+          git commit -m 'Adiciona imagens e fonte do portfólio'
+          git pull --rebase origin main
+          git push
